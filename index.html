@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es" class="intro-active">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yerianny · Mis XV Años · Una noche estrellada</title>
+    <meta name="theme-color" content="#0B1C3D">
+
+    <!-- Vista previa al compartir (WhatsApp, Facebook, Instagram, Telegram, iMessage) -->
+    <meta name="description" content="Te invito a celebrar conmigo una noche mágica bajo un cielo lleno de estrellas · Sábado 20 de marzo de 2027 · 7:00 p. m. · Salón Jardín de Cristal">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Invitavale">
+    <meta property="og:locale" content="es_DO">
+    <meta property="og:url" content="http://invitavale.com/XV-Yerianny/">
+    <meta property="og:title" content="Yerianny · Mis XV Años">
+    <meta property="og:description" content="Te invito a celebrar conmigo una noche mágica bajo un cielo lleno de estrellas · 20 de marzo de 2027 · 7:00 p. m.">
+    <meta property="og:image" content="http://invitavale.com/XV-Yerianny/og-portada.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yerianny · Mis XV Años">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yerianny · Mis XV Años">
+    <meta name="twitter:image" content="http://invitavale.com/XV-Yerianny/og-portada.jpg">
+    <link rel="canonical" href="http://invitavale.com/XV-Yerianny/">
+    <link rel="preload" as="image" href="intro-poster.jpg">
+    <link rel="preload" as="image" href="mensaje-fondo.jpg">
+    <link rel="preload" as="font" type="font/woff2" href="fonts/libre-caslon.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/allura.woff2" crossorigin>
+    <link rel="preload" as="image" href="foto0.jpg?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CCSB.css?v=27">
+    <link rel="stylesheet" href="intro.css?v=7">
+    <noscript><style>.intro{display:none!important}html.intro-active,html.intro-active body{overflow:auto!important;height:auto}html.intro-active .hero-bg,html.intro-active .hero-text>*,html.intro-active .top-garland{opacity:1!important;filter:none!important;scale:1!important;translate:none!important}</style></noscript>
+    <link rel="preload" as="image" href="fondo-cielo.jpg">
+    <style>
+        /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
+        .carousel-track-container {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+            overflow: visible;
+        }
+        .carousel-item {
+            flex: 0 0 33.333%; /* 3 imágenes por fila en PC */
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0; /* usamos gap del track para separación */
+        }
+        .carousel-item img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 0;
+            box-shadow: 0 10px 24px rgba(242,201,76,0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Marco tipo polaroid ajustado al tamaño real de cada foto:
+           delgado en los tres lados y un poco más grueso en la base. */
+        .framed-photo {
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            box-sizing: border-box !important;
+            margin: 0 auto;
+            object-fit: contain !important;
+            background: #F2C94C !important;
+            border: 6px solid #F2C94C !important;
+            border-bottom-width: 20px !important;
+        }
+
+        @media (min-width: 769px) {
+            .carousel-item.is-center .framed-photo {
+                transform: scale(1.12) rotate(-0.2deg);
+                box-shadow: 0 34px 68px rgba(242,201,76,0.45);
+            }
+        }
+        
+        /* Mobile: una imagen centrada */
+        @media (max-width: 768px) {
+            .carousel-item {
+                flex: 0 0 100% !important; /* 1 imagen por vista en móvil */
+                padding: 0 6px !important;
+                height: 380px !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 380px !important;
+                object-fit: contain !important;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 4px !important;
+                border-bottom-width: 14px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 320px !important;
+                object-fit: contain !important;
+                border-radius: 0;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 3px !important;
+                border-bottom-width: 10px !important;
+            }
+            
+            .carousel-item {
+                flex: 0 0 100% !important;
+                padding: 0 8px !important;
+                height: 320px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2;
+            padding: 0 10px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Ajuste temporal: mantener altura visible sin tocar el attachment */
+        @media (min-width: 1025px) {
+            .hero-section {
+                background-image: url('foto0.jpg?v=3') !important;
+            }
+        }
+
+
+        /* ---------- Código de vestimenta (sin botón) ---------- */
+        .dress-type {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem !important;
+            font-style: italic;
+            color: #FFF6DE !important;
+            letter-spacing: .04em;
+            margin: -.25rem 0 1rem !important;
+        }
+        .dress-divider {
+            width: 70px; height: 1px; margin: 0 auto 1rem;
+            background: linear-gradient(90deg, transparent, #F2C94C, transparent);
+        }
+        .dress-label {
+            font-size: .72rem !important;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: #FFE39A !important;
+            margin-bottom: .9rem !important;
+        }
+        .dress-swatches { display: flex; justify-content: center; margin: 0 0 1rem; }
+        .dress-swatches span {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--c);
+            border: 2px solid rgba(255, 246, 222, .85);
+            box-shadow: 0 4px 10px rgba(0,0,0,.35);
+            margin-left: -9px;
+        }
+        .dress-swatches span:first-child { margin-left: 0; }
+        .dress-swatches + .dress-swatches { margin-top: -.4rem; }
+        .dress-note { font-size: .88rem; opacity: .85; margin-bottom: 0 !important; }
+        .dress-alert {
+            margin-top: 1.1rem;
+            padding: .9rem 1rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(242, 201, 76, .45);
+            background: linear-gradient(160deg, rgba(242, 201, 76, .1), rgba(8, 20, 52, .35));
+        }
+        .dress-alert p { font-size: .88rem; line-height: 1.6; margin: 0 !important; color: #EDE6D3; }
+        .dress-alert .dress-alert-title {
+            font-size: .7rem !important; letter-spacing: .24em; text-transform: uppercase;
+            color: #FFE39A !important; margin-bottom: .35rem !important;
+        }
+        .dress-alert strong { color: #FFE39A; font-weight: 600; }
+        .card-thanks { font-style: italic; color: #FFE39A !important; margin-bottom: 0 !important; }
+
+        /* ---------- Regalos con datos bancarios ---------- */
+        .gifts-container .gift-text { order: 3 !important; }
+        .gifts-container .gift-more { order: 4 !important; }
+        .icon-cumple { width: 9rem !important; height: auto !important; max-width: none !important; }
+
+        /* ---------- Brillo: estrellas titilando sobre la invitación ---------- */
+        .section-stars { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .footer { position: relative; }
+        .footer > .footer-art { z-index: 1; }
+        .footer > .final-panel { position: relative; z-index: 1; }
+        .section-stars i {
+            position: absolute;
+            left: var(--x); top: var(--y);
+            width: var(--s); height: var(--s);
+            border-radius: 50%;
+            background: #FFF8E1;
+            box-shadow: 0 0 6px 1px rgba(255, 236, 180, .95), 0 0 16px 4px rgba(242, 201, 76, .4);
+            opacity: 0;
+            animation: skyTwinkle var(--d) ease-in-out var(--delay) infinite;
+        }
+        .section-stars i.star {
+            border-radius: 50%;
+            width: var(--s); height: var(--s);
+        }
+        .section-stars i.star::before, .section-stars i.star::after {
+            content: ''; position: absolute; left: 50%; top: 50%;
+            width: calc(var(--s) * 7); height: 1.6px;
+            background: linear-gradient(90deg, transparent, rgba(255, 246, 214, .95), transparent);
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 0 3px rgba(255, 227, 154, .9));
+        }
+        .section-stars i.star::after { transform: translate(-50%, -50%) rotate(90deg); }
+        @keyframes skyTwinkle {
+            0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+            40%      { opacity: 1; transform: scale(1.05) rotate(30deg); }
+            55%      { opacity: .75; transform: scale(.9) rotate(40deg); }
+            70%      { opacity: 1; transform: scale(1) rotate(45deg); }
+        }
+        .shooting-star {
+            position: absolute; left: var(--sx); top: var(--sy);
+            width: 140px; height: 2px; border-radius: 2px;
+            background: linear-gradient(90deg, rgba(255, 246, 214, 0), rgba(255, 236, 180, .9) 80%, #fff);
+            filter: drop-shadow(0 0 6px rgba(255, 227, 154, .9));
+            transform: rotate(155deg) translateX(0);
+            transform-origin: right center;
+            opacity: 0;
+            animation: shoot 1.4s cubic-bezier(.3, .1, .3, 1) forwards;
+        }
+        @keyframes shoot {
+            0%   { opacity: 0; transform: rotate(155deg) translateX(0) scaleX(.3); }
+            15%  { opacity: 1; }
+            100% { opacity: 0; transform: rotate(155deg) translateX(320px) scaleX(1); }
+        }
+        @media (prefers-reduced-motion: reduce) { .section-stars { display: none; } }
+        @media (min-width: 1025px) {
+            .hero-bg { object-position: center 5% !important; }
+            .hero-section { background-position: center 5% !important; }
+        }
+        .event-time { font-family: 'Playfair Display', serif; font-size: 1.35rem !important; color: #FFE39A !important; letter-spacing: .06em; margin-top: .2rem; }
+        .btn-whatsapp { display: inline-flex !important; align-items: center; gap: .55rem; }
+        .gift-text { color: #EDE6D3; line-height: 1.7; margin: 0 auto 1.5rem; max-width: 30rem; }
+        .gift-text strong { color: #FFE39A; font-weight: 600; }
+        /* ---------- Tarjeta flotante de datos bancarios ---------- */
+        .bank-modal {
+            position: fixed; inset: 0; z-index: 9500;
+            display: flex; align-items: center; justify-content: center;
+            padding: 1.25rem;
+            background: radial-gradient(ellipse at 50% 40%, rgba(20, 45, 110, .55), rgba(3, 8, 24, .82));
+            -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+            animation: bankFade .4s ease both;
+        }
+        .bank-modal[hidden] { display: none; }
+        .bank-modal.closing { animation: bankFadeOut .35s ease both; }
+        .bank-modal.closing .bank-float { animation: bankOut .35s ease both; }
+        @keyframes bankFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes bankFadeOut { to { opacity: 0; } }
+        .bank-float {
+            position: relative; width: 100%; max-width: 360px;
+            padding: 2.4rem 1.5rem 1.6rem;
+            border-radius: 1.6rem;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(242, 201, 76, .18), transparent 55%),
+                linear-gradient(160deg, #142D6E 0%, #0B1C3D 60%, #071230 100%);
+            border: 1px solid rgba(242, 201, 76, .55);
+            box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .9), 0 0 50px -10px rgba(242, 201, 76, .35), inset 0 1px 0 rgba(255, 227, 154, .25);
+            animation: bankIn .6s cubic-bezier(.16, 1, .3, 1) both, bankFloat 5s ease-in-out .6s infinite;
+        }
+        @keyframes bankIn {
+            from { opacity: 0; transform: translateY(30px) scale(.92); filter: blur(4px); }
+            to   { opacity: 1; transform: none; filter: none; }
+        }
+        @keyframes bankOut { to { opacity: 0; transform: translateY(16px) scale(.96); } }
+        @keyframes bankFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .bank-close {
+            position: absolute; top: .7rem; right: .8rem;
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 1px solid rgba(255, 227, 154, .35); background: rgba(255, 255, 255, .04);
+            color: #FFE39A; font-size: 1.4rem; line-height: 1; cursor: pointer;
+        }
+        .bank-float-icon img { width: 58px; height: auto; margin: -.4rem auto .5rem; display: block; filter: drop-shadow(0 0 12px rgba(242, 201, 76, .45)); }
+        .bank-title { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.45rem; color: #FFE39A; margin: 0 0 .25rem; }
+        .bank-name { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: #B9D6F2; margin: 0 0 1.3rem; }
+        .bank-row {
+            display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+            text-align: left; padding: .85rem 1rem; margin-bottom: .6rem;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(242, 201, 76, .18);
+        }
+        .bank-k { display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #9FB8DD; margin-bottom: .15rem; }
+        .bank-v { display: block; color: #FFF6DE; font-weight: 500; font-size: 1.02rem; letter-spacing: .03em; }
+        .bank-row-main { background: rgba(242, 201, 76, .08); border-color: rgba(242, 201, 76, .4); }
+        .bank-number { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: #FFE39A; letter-spacing: .07em; text-shadow: 0 0 14px rgba(242, 201, 76, .35); }
+        .copy-btn {
+            flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
+            display: grid; place-items: center; cursor: pointer;
+            color: #0B1C3D;
+            background: linear-gradient(135deg, #E0A82E, #FFE39A);
+            border: none; box-shadow: 0 6px 16px rgba(242, 201, 76, .3);
+            transition: transform .2s ease;
+        }
+        .copy-btn:active { transform: scale(.92); }
+        .copy-btn svg { grid-area: 1 / 1; transition: opacity .25s ease, transform .25s ease; }
+        .copy-btn .ic-ok { opacity: 0; transform: scale(.5); }
+        .copy-btn.done svg:first-child { opacity: 0; transform: scale(.5); }
+        .copy-btn.done .ic-ok { opacity: 1; transform: none; }
+        .bank-copied { min-height: 1.2em; margin: .6rem 0 0; font-size: .82rem; color: #FFE39A; font-style: italic; }
+
+        /* ---------- Pase de invitación (estilo noche estrellada) ---------- */
+        .pass-ticket[hidden] { display: none !important; }
+        .pass-ticket {
+            --notch: 9px;
+            position: relative;
+            z-index: 3; /* por encima de los destellos decorativos del panel */
+            display: flex;
+            width: min(100%, 330px);
+            margin: 1.8rem auto .4rem;
+            border-radius: 14px;
+            filter: drop-shadow(0 12px 26px rgba(0, 0, 0, .45)) drop-shadow(0 0 18px rgba(242, 201, 76, .18));
+            /* muescas del ticket recortadas a ambos lados de la perforación */
+            -webkit-mask:
+                radial-gradient(circle var(--notch) at 98px 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at 98px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+            mask:
+                radial-gradient(circle var(--notch) at 98px 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at 98px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+            opacity: 0;
+            transform: translateY(16px) scale(.97);
+            transition: opacity .9s ease, transform 1s cubic-bezier(.16, 1, .3, 1);
+        }
+        .pass-ticket.is-visible { opacity: 1; transform: none; }
+        .pass-stub {
+            flex: 0 0 98px;
+            padding: 10px;
+            border-radius: 14px 0 0 14px;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255, 227, 154, .22), transparent 55%),
+                linear-gradient(160deg, #2A4FA8 0%, #142D6E 55%, #0B1C3D 100%);
+            border-right: 2px dashed rgba(255, 227, 154, .55);
+        }
+        .pass-stub-frame {
+            height: 100%;
+            min-height: 96px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 227, 154, .65);
+            box-shadow: inset 0 0 12px rgba(242, 201, 76, .15);
+        }
+        .pass-num {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 2.7rem;
+            line-height: 1;
+            background: linear-gradient(180deg, #FFF3C4 0%, #F2C94C 55%, #C9962A 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 8px rgba(242, 201, 76, .45));
+        }
+        .pass-word {
+            font-family: 'Inter', sans-serif;
+            font-size: .66rem;
+            font-weight: 600;
+            letter-spacing: .3em;
+            margin-right: -.3em;
+            color: #FFE39A;
+        }
+        .pass-body {
+            flex: 1;
+            padding: 1rem 1.15rem;
+            border-radius: 0 14px 14px 0;
+            text-align: left;
+            background: linear-gradient(160deg, rgba(20, 45, 110, .96), rgba(8, 20, 52, .97));
+            border: 1px solid rgba(242, 201, 76, .4);
+            border-left: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .pass-label {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            font-size: .68rem;
+            font-weight: 500;
+            letter-spacing: .2em;
+            line-height: 1.55;
+            text-transform: uppercase;
+            color: #B9D6F2;
+        }
+        .pass-line {
+            display: block;
+            height: 1px;
+            margin: .55rem 0 .5rem;
+            background: linear-gradient(90deg, #F2C94C, rgba(242, 201, 76, 0));
+        }
+        .pass-people {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            color: #FFF6DE;
+            text-shadow: 0 0 12px rgba(242, 201, 76, .25);
+        }
+        /* destello dorado que cruza el ticket al aparecer */
+        .pass-shine {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            pointer-events: none;
+            background: linear-gradient(105deg, transparent 35%, rgba(255, 243, 196, .45) 50%, transparent 65%);
+            background-size: 250% 100%;
+            background-position: 120% 0;
+            mix-blend-mode: screen;
+        }
+        .pass-ticket.is-visible .pass-shine { animation: passShine 2.2s ease .5s 1 both, passShine 2.2s ease 6s infinite; }
+        @keyframes passShine { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            .pass-ticket { transition: none; opacity: 1; transform: none; }
+            .pass-shine { display: none; }
+        }
+
+        /* ---------- Galería en abanico: arco dorado como las ventanas del salón ---------- */
+        .gx { position: relative; width: 100%; max-width: 820px; margin: .4rem auto 0; height: 390px; perspective: 1100px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+        .gx-stage { position: absolute; inset: 0 0 26px; transform-style: preserve-3d; }
+        .gx-card {
+            position: absolute; left: 50%; top: 0; margin: 0;
+            height: 100%; aspect-ratio: 2 / 3;
+            padding: 5px;
+            border-radius: 999px 999px 16px 16px;
+            background: linear-gradient(160deg, #FFF3C4, #F2C94C 40%, #B8860B 75%, #F7DC7A);
+            box-shadow: 0 18px 40px -12px rgba(0,0,0,.75), 0 0 26px -6px rgba(242,201,76,.45);
+            transform: translateX(-50%) scale(.72); opacity: 0;
+            transition: transform .75s cubic-bezier(.22,.8,.25,1), opacity .6s ease, filter .6s ease;
+            cursor: pointer; will-change: transform;
+        }
+        .gx-card::after { /* filete interior dorado */
+            content: ''; position: absolute; inset: 11px; border-radius: inherit;
+            border: 1px solid rgba(255, 243, 196, .75); pointer-events: none;
+        }
+        .gx-card img {
+            display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+            border-radius: 999px 999px 12px 12px; background: #0B1C3D;
+        }
+        .gx-card.is-center { transform: translateX(-50%) scale(1); opacity: 1; z-index: 3; filter: none; cursor: default; }
+        .gx-card.is-left  { transform: translateX(-118%) scale(.78) rotateY(18deg); opacity: .8; z-index: 2; filter: brightness(.55) saturate(.85); }
+        .gx-card.is-right { transform: translateX(18%) scale(.78) rotateY(-18deg); opacity: .8; z-index: 2; filter: brightness(.55) saturate(.85); }
+        .gx-nav {
+            position: absolute; top: calc(50% - 13px); z-index: 5; transform: translateY(-50%);
+            width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+            color: #0B1C3D; border: 1px solid rgba(255,243,196,.8); cursor: pointer;
+            background: linear-gradient(135deg, #E0A82E, #FFE39A); box-shadow: 0 6px 16px rgba(0,0,0,.4);
+        }
+        .gx-prev { left: 2px; } .gx-next { right: 2px; }
+        .gx-dots { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .55rem; }
+        .gx-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,227,154,.35); transition: all .4s ease; }
+        .gx-dots span.on { width: 26px; border-radius: 6px; background: linear-gradient(90deg,#F2C94C,#FFE39A); box-shadow: 0 0 10px rgba(242,201,76,.6); }
+        .gallery-section .camera-icon { margin-bottom: .6rem !important; }
+        @media (min-width: 769px) {
+            .gx { height: 406px; }
+            .gx-card.is-left  { transform: translateX(-135%) scale(.8) rotateY(16deg); }
+            .gx-card.is-right { transform: translateX(35%) scale(.8) rotateY(-16deg); }
+            .gx-prev { left: 10px; } .gx-next { right: 10px; }
+        }
+        @media (max-width: 380px) { .gx { height: 360px; } }
+        @media (prefers-reduced-motion: reduce) { .gx-card { transition: opacity .3s ease; } }
+    </style>
+</head>
+<body>
+    <div class="main-center">
+        <!-- Intro en video: el toque inicia el video y la música -->
+        <div id="introScreen" class="intro" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
+            <div class="intro-backdrop" aria-hidden="true"></div>
+            <video id="introVideo" class="intro-video" src="intro.mp4?v=3" poster="intro-poster.jpg?v=3"
+                   muted playsinline webkit-playsinline preload="auto" disablepictureinpicture
+                   disableremoteplayback x-webkit-airplay="deny" aria-hidden="true"></video>
+            <div class="intro-vignette" aria-hidden="true"></div>
+            <div class="intro-seal" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="intro-hint">
+                <div class="intro-hint-script">Toca para abrir</div>
+                <div class="intro-hint-sub">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13" stroke="#FFE39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="#FFE39A" stroke-width="2"/><circle cx="18" cy="16" r="3" stroke="#FFE39A" stroke-width="2"/></svg>Sube el volumen
+                </div>
+            </div>
+            <div class="intro-loader" aria-hidden="true"></div>
+
+            <!-- Mensaje después del video -->
+            <div id="introMessage" class="intro-message" aria-hidden="true">
+                <div class="msg-backdrop" aria-hidden="true"></div>
+                <div class="msg-stage">
+                    <div class="msg-bg" aria-hidden="true"></div>
+                    <div class="msg-panel">
+                        <p id="msgText" class="msg-text">En esta noche azul, puedo tocar las estrellas con mis manos, puedo pedirlas prestadas al cielo y entregarlas una por una a mis familiares más queridos, y a mis amigos más sinceros, tú eres uno de ellos. Por eso quiero que vengas a buscar tu estrella.</p>
+                    </div>
+                    <div id="msgSign" class="msg-sign">Yerianny</div>
+                    <button id="msgContinue" type="button" class="msg-continue">
+                        Entrar a la invitación
+                        <span class="msg-continue-bar" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="intro-flash" aria-hidden="true"></div>
+            <button id="introSkip" type="button" class="intro-skip">Saltar ›</button>
+        </div>
+
+        <!-- Reproductor de música -->
+        <div id="musicPlayer" class="music-player" style="display: none;">
+            <button id="musicToggle" class="music-button modern-icon" title="Reproducir/Pausar música">
+                <svg id="volumeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#0B1C3D" stroke="#fff" stroke-width="1"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="#0B1C3D" stroke-width="2"></path>
+                    <circle cx="6.5" cy="12" r="1" fill="#FFE39A"/>
+                </svg>
+            </button>
+            <!-- Música de fondo (archivo local, sin YouTube). playsinline + preload para iOS Safari -->
+            <audio id="bgMusic" src="musica.mp3?v=2#t=11" preload="auto" playsinline webkit-playsinline></audio>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <img class="hero-bg" src="foto0.jpg?v=3" alt="Portada XV años de Yerianny">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="date date-hidden" aria-hidden="true">20.03.2027</div>
+                    <h1 class="names">Yerianny</h1>
+                    <p class="xv-subtitle">Mis XV Años</p>
+                    <p class="hero-phrase">Te invito a celebrar conmigo una noche mágica<br>bajo un cielo lleno de estrellas</p>
+                    <p class="hero-date">20 · Marzo · 2027</p>
+                    <div class="scroll-indicator">
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+        <!-- Countdown -->
+        <section class="countdown-section">
+            <div class="panel">
+            <h2 class="section-title">Faltan</h2>
+            <p class="section-subtitle countdown-sub">para una noche bajo las estrellas</p>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">DÍAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">HORAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">MINUTOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">SEGUNDOS</div>
+                </div>
+            </div>
+
+            <!-- Pase: la cantidad viene del enlace (?pases=1 … 8) -->
+            <div class="pass-ticket" id="passTicket" hidden>
+                <div class="pass-stub">
+                    <div class="pass-stub-frame">
+                        <span class="pass-num" id="passNum">1</span>
+                        <span class="pass-word" id="passWord">PASE</span>
+                    </div>
+                </div>
+                <div class="pass-body">
+                    <p class="pass-label">Esta invitación<br>es válida para</p>
+                    <span class="pass-line" aria-hidden="true"></span>
+                    <p class="pass-people" id="passPeople">1 persona</p>
+                </div>
+                <span class="pass-shine" aria-hidden="true"></span>
+            </div>
+            </div>
+        </section>
+
+        <!-- Fecha y Lugar -->
+        <section class="events-section">
+            <div class="events-container events-container-single">
+                <!-- Fiesta de XV -->
+                <div class="event-card">
+                    <div class="event-icon modern-icon">
+                        <img src="icono-fiesta.png" alt="Pastel de cumpleaños y copa de celebración" class="icon-img icon-cumple">
+                    </div>
+                    <h3 class="event-title">Fiesta de XV Años</h3>
+                    <div class="event-details">
+                        <h4>Día</h4>
+                        <p>Sábado 20 de Marzo de 2027</p>
+                        <p class="event-time">7:00 p. m.</p>
+                        <p class="event-punctuality">La recepción sigue a la bienvenida</p>
+                    </div>
+                    <div class="event-details">
+                        <h4>Lugar</h4>
+                        <p>Salón Jardín de Cristal</p>
+                        <p class="event-address">Av. Winston Churchill #1520, Piantini, Santo Domingo</p>
+                    </div>
+                    <button class="btn-wedding" onclick="openLocation('reception')">¿Cómo llegar?</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section class="gallery-section">
+            <div class="gallery-container">
+                <h2 class="section-title">Retratos de mis 15 Años</h2>
+                <p class="section-subtitle">Cada foto guarda un pedacito de esta historia que hoy brilla entre las estrellas</p>
+                
+                <div class="camera-icon modern-icon">
+                    <svg width="70" height="70" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="18" width="52" height="36" rx="6" fill="#F2C94C"/>
+                        <rect x="24" y="10" width="16" height="10" rx="2" fill="#F2C94C"/>
+                        <circle cx="32" cy="36" r="11" fill="#0B1C3D"/>
+                        <circle cx="32" cy="36" r="6" fill="#F2C94C"/>
+                        <circle cx="48" cy="26" r="2.5" fill="#0B1C3D"/>
+                    </svg>
+                </div>
+                <!-- Galería en abanico (coverflow) -->
+                <div class="gx" id="gx" role="region" aria-roledescription="carrusel" aria-label="Retratos de Yerianny">
+                    <div class="gx-stage" id="gxStage">
+                        <figure class="gx-card"><img src="foto1.jpg?v=1" alt="Retrato 1 de los XV años de Yerianny" loading="lazy" decoding="async"></figure>
+                        <figure class="gx-card"><img src="foto2.jpg?v=1" alt="Retrato 2 de los XV años de Yerianny" loading="lazy" decoding="async"></figure>
+                        <figure class="gx-card"><img src="foto3.jpg?v=1" alt="Retrato 3 de los XV años de Yerianny" loading="lazy" decoding="async"></figure>
+                    </div>
+                    <button type="button" class="gx-nav gx-prev" id="gxPrev" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="gx-nav gx-next" id="gxNext" aria-label="Foto siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="gx-dots" id="gxDots" aria-hidden="true"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Party Information -->
+        <section class="party-section">
+            <div class="party-container">
+                <h2 class="section-title">Detalles</h2>
+                <p class="section-subtitle">Hagamos juntos una fiesta épica. Aquí algunos detalles a tener en cuenta.</p>
+
+                <div class="party-grid">
+                    <div class="party-card">
+                        <div class="party-icon modern-icon bowtie-icon">
+                            <img src="icono-vestimenta.png" alt="Vestido y traje" class="icon-img">
+                        </div>
+                        <h3>Código de Vestimenta</h3>
+                        <button class="btn-wedding" onclick="showDressCode()">Ver más</button>
+                    </div>
+
+                    <div class="party-card">
+                        <div class="party-icon modern-icon">
+                            <svg width="70" height="70" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="6" y="18" width="52" height="36" rx="6" fill="#F2C94C"/>
+                                <rect x="24" y="10" width="16" height="10" rx="2" fill="#F2C94C"/>
+                                <circle cx="32" cy="36" r="11" fill="#0B1C3D"/>
+                                <circle cx="32" cy="36" r="6" fill="#F2C94C"/>
+                                <circle cx="48" cy="26" r="2.5" fill="#0B1C3D"/>
+                            </svg>
+                        </div>
+                        <h3>Comparte tus Fotos</h3>
+                        <p>Ayúdanos a capturar cada momento, sube las fotos que tomes durante la fiesta.</p>
+                        <button class="btn-wedding" onclick="sharePhotos()">Subir Fotos</button>
+                    </div>
+
+                    <div class="party-card no-kids-card">
+                        <div class="party-icon modern-icon">
+                            <img src="icono-ninos.png" alt="Silueta de un niño con un globo" class="icon-img">
+                        </div>
+                        <h3>No se permiten niños</h3>
+                        <p>Esta noche está pensada como una celebración para jóvenes, con música, baile y un ambiente hecho a su medida. Por eso, con mucho cariño, te pedimos que los más pequeños se queden en casa. ¡Gracias por tu comprensión!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gifts -->
+        <section class="gifts-section">
+            <div class="gifts-container">
+                <h2 class="section-title">Regalos</h2>
+                <p class="section-subtitle">Si deseas regalarme algo más que tu hermosa presencia.</p>
+                
+                <div class="gift-icon modern-icon">
+                    <img src="icono-regalo.png" alt="Regalo" class="icon-img">
+                </div>
+
+                <button class="btn-wedding" onclick="showGifts()">Ver más</button>
+            </div>
+        </section>
+        <!-- RSVP -->
+        <section class="rsvp-section">
+            <div class="rsvp-container">
+                <h2 class="section-title">Confirma tu Asistencia</h2>
+                <p class="section-subtitle">Por favor confirma tu asistencia antes del 1 de Marzo de 2027</p>
+                
+                <div class="whatsapp-icon modern-icon">
+                    <svg width="80" height="80" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="4" width="32" height="40" rx="3" fill="#F2C94C"/>
+                        <path d="M28 4v9a3 3 0 0 0 3 3h9" fill="#0B1C3D"/>
+                        <rect x="14" y="20" width="20" height="2.4" rx="1.2" fill="#0B1C3D"/>
+                        <rect x="14" y="26" width="20" height="2.4" rx="1.2" fill="#0B1C3D"/>
+                        <rect x="14" y="32" width="13" height="2.4" rx="1.2" fill="#0B1C3D"/>
+                        <circle cx="34" cy="34" r="8" fill="#0B1C3D"/>
+                        <path d="M30.5 34l2.3 2.3 4.3-4.6" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                </div>
+
+                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button></div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-art" aria-hidden="true">
+                <span class="glow" style="--x:21.8;--y:12.3;--s:20;--d:-1s"></span>
+                <span class="glow" style="--x:84;--y:19.4;--s:17;--d:-2.4s"></span>
+                <span class="win" style="--x:57.4;--y:87.0;--s:2.2;--d:-0s"></span>
+                <span class="win" style="--x:50.0;--y:89.1;--s:2;--d:-1.3s"></span>
+                <span class="win" style="--x:76.6;--y:92.2;--s:2.4;--d:-0.7s"></span>
+                <span class="win" style="--x:81.4;--y:84.2;--s:2;--d:-2.1s"></span>
+                <span class="win" style="--x:65.1;--y:89.4;--s:1.8;--d:-1.6s"></span>
+                <span class="win" style="--x:48.4;--y:82.9;--s:1.6;--d:-0.4s"></span>
+            </div>
+            <div class="final-panel">
+                <div class="footer-content">
+                <p>Con cariño,</p>
+                <h3>Yerianny</h3>
+                <p class="footer-date">20 de Marzo, 2027</p>
+                <p class="footer-quote">“Siempre que miro las estrellas, me pongo a soñar.” — Vincent van Gogh</p>
+            </div>
+            </div>
+        </footer>
+        </div>
+
+        <!-- Modal Dress Code -->
+        <div id="dresscodeModal" class="modal-overlay" onclick="closeDressCodeModal(event)">
+            <div class="dresscode-modal" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeDressCodeModal()" aria-label="Cerrar">&times;</button>
+                <h2 class="modal-title-dark">Código de Vestimenta</h2>
+                <p class="modal-text-dark">No blanco · No amarillo · No rojo</p>
+                <div class="dresscode-colors">
+                    <span class="color-dot" style="background:#ffffff;" title="No blanco"></span>
+                    <span class="color-dot" style="background:#f4d03f;" title="No amarillo"></span>
+                    <span class="color-dot" style="background:#e74c3c;" title="No rojo"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div id="toast" class="toast">
+            <div id="toastContent"></div>
+        </div>
+
+        <script>
+        (function() {
+            try {
+                if ('caches' in window) {
+                    caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+                }
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+                }
+            } catch(e) {}
+        })();
+        </script>
+        <script src="JAVAB.js?v=32" defer></script>
+        <script src="intro.js?v=8" defer></script>
+</body>
+</html>
