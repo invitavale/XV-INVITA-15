@@ -7,22 +7,22 @@
     <meta name="theme-color" content="#0B1C3D">
 
     <!-- Vista previa al compartir (WhatsApp, Facebook, Instagram, Telegram, iMessage) -->
-    <meta name="description" content="Te invito a celebrar conmigo una noche mágica bajo un cielo lleno de estrellas · Sábado 20 de marzo de 2027 · 7:00 p. m. · Salón Jardín de Cristal">
+    <meta name="description" content="Te invito a celebrar conmigo una noche mágica bajo un cielo lleno de estrellas · Sábado 18 de diciembre de 2027 · 7:00 p. m. · Salón Jardín de Cristal">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Invitavale">
     <meta property="og:locale" content="es_DO">
-    <meta property="og:url" content="http://invitavale.com/XV-Yerianny/">
+    <meta property="og:url" content="https://invitavale.com/XV-INVITA-15/">
     <meta property="og:title" content="Yerianny · Mis XV Años">
-    <meta property="og:description" content="Te invito a celebrar conmigo una noche mágica bajo un cielo lleno de estrellas · 20 de marzo de 2027 · 7:00 p. m.">
-    <meta property="og:image" content="http://invitavale.com/XV-Yerianny/og-portada.jpg">
+    <meta property="og:description" content="Te invito a celebrar conmigo una noche mágica bajo un cielo lleno de estrellas · 18 de diciembre de 2027 · 7:00 p. m.">
+    <meta property="og:image" content="https://invitavale.com/XV-INVITA-15/og-portada.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Yerianny · Mis XV Años">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Yerianny · Mis XV Años">
-    <meta name="twitter:image" content="http://invitavale.com/XV-Yerianny/og-portada.jpg">
-    <link rel="canonical" href="http://invitavale.com/XV-Yerianny/">
+    <meta name="twitter:image" content="https://invitavale.com/XV-INVITA-15/og-portada.jpg">
+    <link rel="canonical" href="https://invitavale.com/XV-INVITA-15/">
     <link rel="preload" as="image" href="intro-poster.jpg">
     <link rel="preload" as="image" href="mensaje-fondo.jpg">
     <link rel="preload" as="font" type="font/woff2" href="fonts/libre-caslon.woff2" crossorigin>
@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=27">
+    <link rel="stylesheet" href="CCSB.css?v=28">
     <link rel="stylesheet" href="intro.css?v=7">
     <noscript><style>.intro{display:none!important}html.intro-active,html.intro-active body{overflow:auto!important;height:auto}html.intro-active .hero-bg,html.intro-active .hero-text>*,html.intro-active .top-garland{opacity:1!important;filter:none!important;scale:1!important;translate:none!important}</style></noscript>
     <link rel="preload" as="image" href="fondo-cielo.jpg">
@@ -510,7 +510,7 @@
         @media (prefers-reduced-motion: reduce) { .gx-card { transition: opacity .3s ease; } }
     </style>
 </head>
-<body>
+<body data-iv-fecha="2027-12-18T19:00:00-04:00">
     <div class="main-center">
         <!-- Intro en video: el toque inicia el video y la música -->
         <div id="introScreen" class="intro" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
@@ -521,6 +521,11 @@
             <div class="intro-vignette" aria-hidden="true"></div>
             <div class="intro-seal" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="intro-hint">
+                <!-- Invitado: solo sale con el enlace personal (?i=CODIGO) del panel de Invitavale -->
+                <div class="pase" data-iv-solo="personal" hidden>
+                    <p>Una carta para</p>
+                    <h3 data-iv="nombre"></h3>
+                </div>
                 <div class="intro-hint-script">Toca para abrir</div>
                 <div class="intro-hint-sub">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13" stroke="#FFE39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="#FFE39A" stroke-width="2"/><circle cx="18" cy="16" r="3" stroke="#FFE39A" stroke-width="2"/></svg>Sube el volumen
@@ -566,11 +571,11 @@
             <div class="hero-overlay"></div>
             <div class="hero-content">
                 <div class="hero-text">
-                    <div class="date date-hidden" aria-hidden="true">20.03.2027</div>
+                    <div class="date date-hidden" aria-hidden="true">18.12.2027</div>
                     <h1 class="names">Yerianny</h1>
                     <p class="xv-subtitle">Mis XV Años</p>
                     <p class="hero-phrase">Te invito a celebrar conmigo una noche mágica<br>bajo un cielo lleno de estrellas</p>
-                    <p class="hero-date">20 · Marzo · 2027</p>
+                    <p class="hero-date">18 · Diciembre · 2027</p>
                     <div class="scroll-indicator">
                         <div class="scroll-mouse">
                             <div class="scroll-wheel"></div>
@@ -605,22 +610,6 @@
                     <div class="countdown-label">SEGUNDOS</div>
                 </div>
             </div>
-
-            <!-- Pase: la cantidad viene del enlace (?pases=1 … 8) -->
-            <div class="pass-ticket" id="passTicket" hidden>
-                <div class="pass-stub">
-                    <div class="pass-stub-frame">
-                        <span class="pass-num" id="passNum">1</span>
-                        <span class="pass-word" id="passWord">PASE</span>
-                    </div>
-                </div>
-                <div class="pass-body">
-                    <p class="pass-label">Esta invitación<br>es válida para</p>
-                    <span class="pass-line" aria-hidden="true"></span>
-                    <p class="pass-people" id="passPeople">1 persona</p>
-                </div>
-                <span class="pass-shine" aria-hidden="true"></span>
-            </div>
             </div>
         </section>
 
@@ -635,7 +624,7 @@
                     <h3 class="event-title">Fiesta de XV Años</h3>
                     <div class="event-details">
                         <h4>Día</h4>
-                        <p>Sábado 20 de Marzo de 2027</p>
+                        <p>Sábado 18 de Diciembre de 2027</p>
                         <p class="event-time">7:00 p. m.</p>
                         <p class="event-punctuality">La recepción sigue a la bienvenida</p>
                     </div>
@@ -737,7 +726,7 @@
         <section class="rsvp-section">
             <div class="rsvp-container">
                 <h2 class="section-title">Confirma tu Asistencia</h2>
-                <p class="section-subtitle">Por favor confirma tu asistencia antes del 1 de Marzo de 2027</p>
+                <p class="section-subtitle">Tu respuesta me ayuda a preparar todo para recibirte</p>
                 
                 <div class="whatsapp-icon modern-icon">
                     <svg width="80" height="80" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -751,7 +740,8 @@
                     </svg>
                 </div>
 
-                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button></div>
+                <!-- Confirmación del panel de Invitavale: se dibuja sola -->
+            <div id="iv-confirmar" data-placeholder="Déjame un mensaje (opcional)"></div></div>
         </section>
 
         <footer class="footer">
@@ -769,7 +759,7 @@
                 <div class="footer-content">
                 <p>Con cariño,</p>
                 <h3>Yerianny</h3>
-                <p class="footer-date">20 de Marzo, 2027</p>
+                <p class="footer-date">18 de Diciembre, 2027</p>
                 <p class="footer-quote">“Siempre que miro las estrellas, me pongo a soñar.” — Vincent van Gogh</p>
             </div>
             </div>
@@ -807,7 +797,8 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=32" defer></script>
+        <script src="JAVAB.js?v=33" defer></script>
         <script src="intro.js?v=8" defer></script>
+    <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

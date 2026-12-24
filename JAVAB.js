@@ -182,7 +182,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2027-03-20T19:00:00-04:00').getTime(); // 7:00 p. m. hora RD
+    const targetDate = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */.getTime(); // 7:00 p. m. hora RD
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -550,9 +550,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Confirmación de asistencia (formulario)
-function confirmAttendance() {
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLSdIYoM33yAkMmS4DZCRVmO9_IE0gZT4eEw8cV0r2PgWlYE0Ag/viewform?usp=header', '_blank');
-}
+
 
 
 // Sistema de Toast
@@ -633,4 +631,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     });
     render(); restart();
+});
+
+// Nombre del invitado en la entrada: los nombres muy largos usan una letra más pequeña
+document.addEventListener('invitavale:listo', e => {
+    const pase = document.querySelector('.pase');
+    if (pase && e.detail) pase.classList.toggle('nombre-largo', e.detail.nombre.length > 24);
 });

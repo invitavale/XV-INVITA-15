@@ -2676,3 +2676,25 @@ body { color: #EDE6D3; }
 @media (max-width: 400px) {
     .hero-text .names { font-size: 2.9rem; }
 }
+
+/* Nombre del invitado y confirmación (panel de Invitavale) */
+.pase[hidden] { display: none; }
+.pase p { margin: 0; }
+.pase h3 { margin: 0.35rem 0 0.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+#iv-confirmar { width: 100%; box-sizing: border-box; }
+#iv-confirmar { --iv-acento: #F2C94C; --iv-sobre: #0B1C3D; --iv-suave: #D3E0F2; --iv-borde: rgba(242, 201, 76, 0.55); --iv-fondo: rgba(8, 20, 52, 0.82); --iv-titulo: 'Playfair Display', serif; order: 3; color: #FFF6DE; color-scheme: dark; position: relative; z-index: 4; }
+#iv-confirmar .iv-h { color: #FFE39A; font-style: italic; }
+#iv-confirmar .iv-err { color: #FFB4A8; }
+#iv-confirmar ::placeholder { color: #B9C8E0; opacity: 1; }
+.rsvp-container #iv-confirmar .iv-btn { display: block !important; width: 100%; }
+.rsvp-container #iv-confirmar .iv-btn.iv-alt { background: rgba(8, 20, 52, 0.7) !important; color: #FFE39A !important; border: 1px solid rgba(242, 201, 76, 0.6) !important; box-shadow: none !important; }
+.rsvp-section .whatsapp-icon { height: auto !important; margin: 0 auto 1rem !important; }
+.rsvp-section .whatsapp-icon svg { width: 60px; height: 60px; }
+/* El nombre va en la pantalla de entrada, sobre "Toca para abrir" */
+.pase { position: relative; max-width: 420px; margin: 0 auto clamp(0.9rem, 3.4vh, 2.2rem); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15rem; line-height: 1.4; color: #FFF6DE; text-align: center; text-shadow: 0 2px 8px #050d2a; animation: pase-entra 0.9s ease-out both; }
+@media (max-width: 480px) { .pase { margin-left: -1.1rem; margin-right: -1.1rem; } }
+.pase::before { content: ""; position: absolute; z-index: -1; inset: -1.6rem -1rem -1.5rem; background: radial-gradient(closest-side, rgba(5, 13, 42, 0.9) 35%, rgba(5, 13, 42, 0.62) 65%, transparent); }
+.pase h3 { margin: 0.1rem 0 0; font-family: 'Great Vibes', cursive; font-weight: 400; font-style: normal; font-size: clamp(2rem, 11vw, 2.75rem); line-height: 1.1; color: #FFE39A; }
+.pase.nombre-largo h3 { font-size: clamp(1.6rem, 8vw, 2rem); }
+@keyframes pase-entra { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .pase { animation: none; } }
